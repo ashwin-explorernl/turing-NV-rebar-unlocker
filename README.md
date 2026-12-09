@@ -101,8 +101,8 @@ stock behavior.
 - `0x91` = DMA staging address/size issue — check actual usable FB vs the
   `LOCAL_MEMORY_RANGE`-decoded value in the log, not the card's nameplate VRAM.
 
-  <img width="672" height="586" alt="image" src="https://github.com/user-attachments/assets/34807464-dd9f-4903-bab8-5df65989bb0c" />
-<img width="771" height="1033" alt="image" src="https://github.com/user-attachments/assets/ca6f95f4-2ec2-4ace-b8f2-3357adda264b" />
-<img width="865" height="1035" alt="image" src="https://github.com/user-attachments/assets/20ce1a78-050f-48d3-b73e-a9752d160f03" />
+  <img width="336" height="293" alt="image" src="https://github.com/user-attachments/assets/34807464-dd9f-4903-bab8-5df65989bb0c" />
+<img width="360" height="500" alt="image" src="https://github.com/user-attachments/assets/ca6f95f4-2ec2-4ace-b8f2-3357adda264b" />
+<img width="425" height="500" alt="image" src="https://github.com/user-attachments/assets/20ce1a78-050f-48d3-b73e-a9752d160f03" />
 
 
