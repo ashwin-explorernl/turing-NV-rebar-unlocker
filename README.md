@@ -100,3 +100,6 @@ stock behavior.
   automatically by the loader; see `bridge-bme-root-cause.md` if forking that logic out).
 - `0x91` = DMA staging address/size issue — check actual usable FB vs the
   `LOCAL_MEMORY_RANGE`-decoded value in the log, not the card's nameplate VRAM.
+
+  <img width="672" height="586" alt="image" src="https://github.com/user-attachments/assets/34807464-dd9f-4903-bab8-5df65989bb0c" />
+
