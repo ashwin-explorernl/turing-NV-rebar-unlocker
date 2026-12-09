@@ -1,3 +1,32 @@
+# nv-uefi-unlocker (Turing-only fork)
+
+Unlocks the Tensor Core rate limit (FP16/BF16/TF32, up to ~2×) on Turing GPUs
+(RTX 20-series, GTX 16-series) and optionally expands BAR1 (ReBAR) in the
+same boot. Runs from a USB stick before the OS loads; nothing is flashed,
+nothing survives a power cycle.
+
+## 1. Prerequisites
+
+- **GSP-RM must be enabled first**, or Windows will throw TDR/Code 43.
+  In an admin PowerShell on the target machine:
+
+.\enable-turing-unlock.ps1
+
+Then a full **restart** (not sleep/hibernate — it won't reinitialize the driver).
+Linux: GSP-RM is default on driver 545+, but check it isn't disabled via
+`NVreg_EnableGpuFirmware=0`.
+- BIOS: **Secure Boot off** (or your own signed EFI), **CSM off** (pure UEFI boot).
+- For ReBAR specifically: **Above 4G Decoding = Enabled** is mandatory.
+- Linux users: check RTD3 / `NVreg_DynamicPowerManagement` — idle GPUs can drop
+into D3cold and silently clear the unlock without a reboot.
+
+## 2. Build the USB stick
+
+On the target machine, from the extracted release folder:
+
+.\make-usbroot.ps1 -Family 20 # Windows
+bash make-usbroot.sh --family 20 # Linux/WSL
+
 `-Family 20` covers both RTX 20-series and GTX 16-series (both are Turing).
 Copy the *contents* of the generated `usbroot/` folder to the root of a FAT32
 USB stick (don't nest it under `usbroot\`).
